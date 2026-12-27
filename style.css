@@ -417,3 +417,21 @@ header .header-content img{
         padding: 2rem 1rem;
     }
 }
+@media (max-width: 528px) {
+header {
+height: auto;
+min-height: 100vh;
+}
+
+#home .header-content h1 {
+font-size: 35px;
+}
+
+header .header-content img {
+display: block;
+width: 100%;
+max-width: 260px;
+height: auto;
+margin: 2rem auto 0;
+}
+}
