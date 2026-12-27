@@ -487,3 +487,83 @@ header .navbar nav .nav-toggle:checked ~ ul {
 display: flex;
 }
 }
+#skills .skills-carousel {
+position: relative;
+overflow: hidden;
+}
+#skills .skills-carousel .skills-page {
+position: absolute;
+bottom: 14px;
+width: 1px;
+height: 1px;
+margin: 0;
+opacity: 0;
+}
+#skills-p1 { left: 45%; }
+#skills-p2 { left: 55%; }
+#skills .skills-carousel .skills-track {
+display: flex;
+transition: transform .45s ease;
+}
+#skills .skills-carousel .skills-track .row {
+flex: 0 0 100%;
+min-width: 0;
+}
+#skills-p2:checked ~ .skills-track {
+transform: translateX(-100%);
+}
+#skills .skills-controls {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+padding: 0 1rem 1.4rem;
+}
+#skills .skills-controls .skills-arrow,
+#skills .skills-controls .skills-dot {
+display: block;
+cursor: pointer;
+background: rgba(255, 255, 255, .25);
+transition: all .3s ease;
+}
+#skills .skills-controls .skills-arrow {
+width: 34px;
+height: 34px;
+line-height: 34px;
+text-align: center;
+font-size: 13px;
+color: white;
+border-radius: 50%;
+}
+#skills .skills-controls .skills-dot {
+width: 9px;
+height: 9px;
+border-radius: 50%;
+}
+#skills .skills-controls .skills-arrow:hover {
+background: var(--secondary-color);
+}
+#skills-p1:checked ~ .skills-controls .skills-dot-1,
+#skills-p2:checked ~ .skills-controls .skills-dot-2 {
+background: var(--secondary-color);
+transform: scale(1.4);
+}
+#skills-p1:checked ~ .skills-controls .skills-prev,
+#skills-p2:checked ~ .skills-controls .skills-next {
+opacity: .35;
+pointer-events: none;
+}
+#skills-p1:focus-visible ~ .skills-controls .skills-dot-1,
+#skills-p2:focus-visible ~ .skills-controls .skills-dot-2 {
+outline: 2px solid var(--secondary-color);
+outline-offset: 3px;
+}
+#skills .skills-content .skills-track .row.skills-row-new .item img {
+max-width: 40px;
+}
+#skills .skills-content .skills-track .row.skills-row-new .item img.skill-logo-php {
+transform: scale(1.3);
+}
+@media (prefers-reduced-motion: reduce) {
+#skills .skills-carousel .skills-track { transition: none; }
+}
