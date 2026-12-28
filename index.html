@@ -296,6 +296,69 @@
     document.getElementById('nav-toggle').checked = false;
     });
 });
+        (function () {
+var home = document.getElementById('home');
+if (!home || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+if (location.hash.length > 1) return;
+var h1 = home.querySelector('.content-text h1'),
+img = home.querySelector('.header-content img'),
+els = [
+[home.querySelector('.content-text > p:first-child'), 60],
+[h1, 220],
+[home.querySelector('.title'), 1250],
+[home.querySelector('.social'), 1400],
+[home.querySelector('.btn-primary'), 1550],
+[img, 160]
+],
+type, done = false, timers = [];
+function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+function finish() {
+if (done) return;
+done = true;
+timers.forEach(clearTimeout);
+clearInterval(type);
+home.classList.remove('hero-play');
+h1.classList.remove('hero-typing');
+var r = home.querySelector('.hero-reveal');
+if (r) r.parentNode.removeChild(r);
+img.style.transform = '';
+img.style.boxShadow = '';
+}
+try {
+home.classList.add('hero-play');
+home.style.position = 'relative';
+els.forEach(function (e) { if (e[0]) e[0].classList.add('hero-el', e[0] === img ? 'hero-img' : 'hero-up'); });
+var reveal = document.createElement('div');
+reveal.className = 'hero-reveal';
+reveal.innerHTML = '<div class="hero-scrim"></div><div class="hero-ray"></div>';
+home.appendChild(reveal);
+at(7000, finish);
+els.forEach(function (e) { if (e[0]) at(e[1], function () { e[0].classList.add('in'); }); });
+var full = h1.textContent, i = 0;
+h1.textContent = '';
+h1.classList.add('hero-typing');
+type = setInterval(function () {
+h1.textContent = full.slice(0, ++i);
+if (i >= full.length) { clearInterval(type); h1.classList.remove('hero-typing'); }
+}, 95);
+at(3900, function () {
+finish();
+if (matchMedia('(hover: none)').matches) return;
+img.classList.add('hero-tilt');
+home.addEventListener('mousemove', function (ev) {
+var r = img.getBoundingClientRect(),
+x = Math.max(-1, Math.min(1, (ev.clientX - r.left - r.width / 2) / (r.width / 2))),
+y = Math.max(-1, Math.min(1, (ev.clientY - r.top - r.height / 2) / (r.height / 2)));
+img.style.transform = 'perspective(900px) rotateY(' + (x * 12).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg) translate3d(' + (x * 4).toFixed(1) + 'px,' + (y * 4).toFixed(1) + 'px,0)';
+img.style.boxShadow = (x * -10).toFixed(1) + 'px ' + (y * 6 + 18).toFixed(1) + 'px 40px rgba(3,59,74,.18)';
+});
+home.addEventListener('mouseleave', function () {
+img.style.transform = '';
+img.style.boxShadow = '';
+});
+});
+} catch (e) { finish(); }
+})();
 </script>
 </body>
 </html>
