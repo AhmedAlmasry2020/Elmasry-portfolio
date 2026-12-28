@@ -359,6 +359,53 @@ img.style.boxShadow = '';
 });
 } catch (e) { finish(); }
 })();
+        /* ===== SCROLL REVEAL ===== */
+(function () {
+if (!window.IntersectionObserver || !window.matchMedia) return;
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+var TRANS = 'opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease',
+ids = ['#about', '#skills', '#services', '#portfolio', '#contact'],
+targets = [];
+ids.forEach(function (id) {
+var sec = document.querySelector(id), box = sec && sec.querySelector('.container');
+if (!box) return;
+var list = [];
+Array.prototype.forEach.call(box.children, function (c) {
+if (c.matches('.row, .about-content')) {
+Array.prototype.forEach.call(c.children, function (k) { list.push(k); });
+} else { list.push(c); }
+});
+list.forEach(function (el, i) {
+el.setAttribute('data-rv', Math.min(i, 4) * 80);
+targets.push(el);
+});
+});
+var io = new IntersectionObserver(function (entries) {
+entries.forEach(function (en) {
+if (!en.isIntersecting) return;
+var el = en.target, d = +el.getAttribute('data-rv');
+io.unobserve(el);
+el.style.transition = TRANS;
+el.style.transitionDelay = d + 'ms';
+el.classList.add('rv-in');
+setTimeout(function () {
+el.style.transition = '';
+el.style.transitionDelay = '';
+el.classList.remove('rv', 'rv-in');
+}, d + 1000);
+});
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+try {
+targets.forEach(function (el) {
+if (el.getBoundingClientRect().top > window.innerHeight * 0.9) {
+el.classList.add('rv');
+io.observe(el);
+}
+});
+} catch (e) {
+targets.forEach(function (el) { el.classList.remove('rv'); });
+}
+})();
 </script>
 </body>
 </html>
